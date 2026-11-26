@@ -14,6 +14,13 @@ const rattrapage = require('../services/rattrapage');
 const routeur = express.Router();
 const idValide = v => Number.isInteger(Number(v)) && Number(v) > 0;
 
+/* GET /api/annonces — les informations qui défilent sur l'accueil des élèves */
+routeur.get('/annonces', requiert(), async (_req, res) => {
+  let liste = [];
+  try { liste = JSON.parse(await require('../services/reglages').lire('annonces') || '[]'); } catch (e) { liste = []; }
+  res.json({ annonces: (Array.isArray(liste) ? liste : []).filter(a => a && a.actif !== false && a.texte) });
+});
+
 /* GET /api/catalogue/public — vitrine : uniquement les matières et leur volume */
 routeur.get('/catalogue/public', async (_req, res) => {
   const [matieres, affiches, chiffres] = await Promise.all([

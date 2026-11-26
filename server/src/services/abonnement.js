@@ -1,5 +1,5 @@
 /* Abonnements annuels : ce que chaque compte a débloqué, et par qui.
-   - « eleve » : l'élève lui-même ; débloque son espace et les universités.
+   - « eleve » : l'élève lui-même ; débloque son espace (les universités sont gratuites pour tous).
    - « premium » : l'élève, et par ricochet ses parents (liens_famille) et
      ses enseignants référents (referents), qui n'ont rien à payer de leur côté.
    Un parent ou un enseignant peut aussi souscrire premium pour son propre compte. */

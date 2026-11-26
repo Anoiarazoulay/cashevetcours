@@ -3,6 +3,7 @@
 const { un, executer } = require('../db');
 
 const PAR_DEFAUT = {
+  annonces: '[]',
   coordonnees_paiement: 'Les coordonnées de paiement de Cashevent School seront affichées ici très bientôt. ' +
     'Pour payer dès maintenant, écrivez-nous depuis la page Contact.'
 };

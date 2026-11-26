@@ -47,7 +47,7 @@ window.UI = (() => {
 
     document.body.insertAdjacentHTML('afterbegin', `
 <header class="header" id="header">
-  <a href="/" class="brand"><b>CASHEVENT</b><em>School</em></a>
+  <a href="/" class="brand"><img class="logo-ce" src="/img/logo-ce.png?v=1" alt="" width="40" height="40"><b>CASHEVENT</b><em>School</em></a>
   <nav class="nav" aria-label="Navigation principale">${liens.map(([id, href, l]) =>
       `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
   <div class="right">

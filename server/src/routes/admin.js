@@ -18,6 +18,22 @@ routeur.use(requiert('admin'));
 const entier = v => Number.isInteger(Number(v)) && Number(v) > 0 ? Number(v) : null;
 const texte = (v, max = 400) => String(v == null ? '' : v).trim().slice(0, max);
 
+/* ------------------------- annonces de l'accueil ------------------------- */
+routeur.get('/annonces', async (_req, res) => {
+  let liste = [];
+  try { liste = JSON.parse(await require('../services/reglages').lire('annonces') || '[]'); } catch (e) { liste = []; }
+  res.json({ annonces: Array.isArray(liste) ? liste : [] });
+});
+routeur.put('/annonces', async (req, res) => {
+  const liste = (Array.isArray(req.body.annonces) ? req.body.annonces : []).slice(0, 20).map(a => ({
+    titre: texte(a.titre, 80), texte: texte(a.texte, 400),
+    lien: /^(https?:\/\/|\/)/.test(String(a.lien || '').trim()) ? texte(a.lien, 300) : '',
+    actif: a.actif !== false })).filter(a => a.texte);
+  await require('../services/reglages').ecrire('annonces', JSON.stringify(liste));
+  await journal.enregistrer(req, { categorie: 'compte', action: 'Annonces modifiées', details: liste.length + ' annonce(s)' });
+  res.json({ annonces: liste });
+});
+
 /* ------------------- frais des candidatures : encaisser, reverser ------------------- */
 const reglages = require('../services/reglages');
 const LIGNE_FRAIS = `SELECT c.id, c.paiement, c.reference_paiement, c.envoyee_le, c.paiement_le, c.reverse_le,

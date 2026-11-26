@@ -19,7 +19,7 @@
   const ONGLETS = [
     ['bord', 'Tableau de bord'], ['utilisateurs', 'Utilisateurs'],
     ['catalogue', 'Catalogue'], ['suivi', 'Suivi des élèves'],
-    ['enseignants', 'Enseignants'], ['abonnements', 'Abonnements'], ['paiements', 'Paiements'], ['exercices', 'Exercices'],
+    ['enseignants', 'Enseignants'], ['annonces', 'Annonces'], ['abonnements', 'Abonnements'], ['paiements', 'Paiements'], ['exercices', 'Exercices'],
     ['espaces', 'Entrer dans un espace'], ['messages', 'Messages'], ['journal', 'Journal']
   ];
   let onglet = location.hash.slice(1) || 'bord';
@@ -670,6 +670,39 @@
       });
   }
 
+  /* -------------------------------- annonces ------------------------------ */
+  /* Les informations qui défilent en haut de l'accueil des élèves. */
+  async function rendreAnnonces() {
+    attente();
+    const { annonces } = await API.get('/admin/annonces');
+    const ligne = a => `<fieldset class="annonce-edit">
+        <legend><label class="case"><input type="checkbox" class="a-actif" ${a.actif !== false ? 'checked' : ''}> En ligne</label>
+          <button type="button" class="mini danger" data-suppr-annonce>Retirer</button></legend>
+        <input class="champ a-titre" maxlength="80" placeholder="Titre (facultatif) — ex. Concours ENSP 2027" value="${echapper(a.titre || '')}">
+        <textarea class="champ a-texte" rows="2" maxlength="400" placeholder="Le message affiché aux élèves">${echapper(a.texte || '')}</textarea>
+        <input class="champ a-lien" maxlength="300" placeholder="Lien (facultatif) — /apres-bac ou https://…" value="${echapper(a.lien || '')}">
+      </fieldset>`;
+    vue.innerHTML = `
+      <section class="panneau">
+        <h2>Annonces de l’accueil</h2>
+        <p class="sous">Elles défilent en haut de l’accueil de chaque élève, une toutes les 5 secondes : concours, dates d’examen, nouveautés… Décochez « En ligne » pour en cacher une sans la supprimer.</p>
+        <div id="listeAnnonces">${annonces.map(ligne).join('') || ''}</div>
+        <div class="rangee-boutons espace-haut">
+          <button class="pilule" id="ajoutAnnonce">+ Ajouter une annonce</button>
+          <button class="pilule blanc" id="enregistrerAnnonces">Enregistrer</button>
+        </div>
+      </section>`;
+    if (!annonces.length) $('#listeAnnonces').innerHTML = ligne({});
+    $('#ajoutAnnonce').addEventListener('click', () => $('#listeAnnonces').insertAdjacentHTML('beforeend', ligne({})));
+    $('#enregistrerAnnonces').addEventListener('click', async () => {
+      const liste = $$('.annonce-edit').map(f => ({ titre: $('.a-titre', f).value.trim(), texte: $('.a-texte', f).value.trim(),
+        lien: $('.a-lien', f).value.trim(), actif: $('.a-actif', f).checked })).filter(a => a.texte);
+      try { await API.put('/admin/annonces', { annonces: liste }); message(liste.length + ' annonce(s) enregistrée(s) : les élèves les voient déjà.'); rendreAnnonces(); }
+      catch (err) { message(err.message); }
+    });
+    gestionnaire = e => { const b = e.target.closest('[data-suppr-annonce]'); if (b) b.closest('.annonce-edit').remove(); };
+  }
+
   /* -------------------------------- paiements ----------------------------- */
   /* L'élève paie Cashevent School ; l'administration confirme, puis reverse à l'école. */
   async function rendrePaiements() {
@@ -1110,7 +1143,7 @@
           </tr>`).join('')}</tbody>
       </table></div>
       ${d.abonnements.length ? '' : '<p class="sous vide">Rien dans cette liste.</p>'}
-      <p class="sous" style="margin-top:14px">Élève : ${eur(d.formules.eleve.prix)} par an, ouvre l’espace élève et les universités.
+      <p class="sous" style="margin-top:14px">Élève : ${eur(d.formules.eleve.prix)} par an, ouvre l’espace élève.
         Premium : ${eur(d.formules.premium.prix)} par an, ouvre en plus l’espace des parents et des enseignants référents de l’élève.</p>`;
 
     gestionnaire = async e => {
@@ -1288,6 +1321,7 @@
       else if (onglet === 'abonnements') await rendreAbonnements();
       else if (onglet === 'espaces') await rendreEspaces();
       else if (onglet === 'paiements') await rendrePaiements();
+      else if (onglet === 'annonces') await rendreAnnonces();
       else await rendreSuivi();
     } catch (e) { vue.innerHTML = `<div class="vide-etat"><b>Erreur</b>${e.message}</div>`; }
   }

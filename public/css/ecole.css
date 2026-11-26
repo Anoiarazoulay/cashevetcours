@@ -470,3 +470,18 @@ button.etape-ligne:hover{background:#2c2c31;border-color:#4a4a52}
 }
 .carte-prof.acceptee{border-left:3px solid var(--ok)}
 .carte-prof.refusee{border-left:3px solid var(--brand)}
+.brand{align-items:center}
+.brand .logo-ce{width:40px;height:40px;flex:none;object-fit:contain;margin-right:4px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+@media (max-width:700px){.brand .logo-ce{width:32px;height:32px}}
+.annonces{position:relative;overflow:hidden;margin:0 var(--page-x) 32px;border-radius:16px;
+  background:linear-gradient(120deg,#3b1d6e,#7a2d8f 55%,#b8862c);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.annonces-piste{display:flex;transition:transform .7s ease}
+.annonce{flex:0 0 100%;display:flex;align-items:center;gap:16px;padding:20px 24px;min-height:96px}
+.annonce-ico{font-size:30px;flex:none}
+.annonce-txt{flex:1;min-width:0}
+.annonce-txt b{display:block;font-size:17px;margin-bottom:3px}
+.annonce-txt p{margin:0;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.92)}
+.annonces-points{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.annonces-points i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}
+.annonces-points i.on{background:#fff}
+@media (max-width:700px){.annonce{flex-wrap:wrap;padding:16px 18px 26px}.annonce .pilule{width:100%;justify-content:center}}

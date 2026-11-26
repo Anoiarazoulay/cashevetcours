@@ -607,3 +607,5 @@ textarea.champ{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
 .cat-choix-series{display:grid;gap:8px}
 .cat-niveau{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .cat-niveau>b{width:78px;font-size:13px;color:var(--text-3)}
+.annonce-edit{border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;display:grid;gap:8px;margin-bottom:10px}
+.annonce-edit legend{display:flex;gap:12px;align-items:center;padding:0 6px}

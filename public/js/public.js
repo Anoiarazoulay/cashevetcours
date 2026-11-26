@@ -13,7 +13,7 @@
   const tete = document.getElementById('tetePublique');
   if (tete) tete.outerHTML = `
 <header class="tete-publique" id="tetePublique">
-  <a href="/accueil" class="brand"><b>CASHEVENT</b><em>School</em></a>
+  <a href="/accueil" class="brand"><img class="logo-ce" src="/img/logo-ce.png?v=1" alt="" width="40" height="40"><b>CASHEVENT</b><em>School</em></a>
   <nav aria-label="Navigation du site">
     ${PAGES.map(([id, href, l]) =>
       `<a href="${href}"${id === page ? ' class="actif" aria-current="page"' : ''}>${l}</a>`).join('')}

@@ -120,8 +120,9 @@
       if (typeEtab) typeEtab.hidden = r !== 'etablissement';
       if (labelNom) labelNom.textContent = r === 'etablissement' ? 'Nom de l’établissement' : 'Nom complet';
       const etabChamp = $('#etablissement'); if (etabChamp) etabChamp.closest('.nf-champ').hidden = r === 'etablissement';
-      if (jalon) jalon.hidden = r !== 'eleve';
-      if (bouton) bouton.textContent = r === 'eleve' ? 'Continuer' : 'Créer mon compte';
+      /* Les professeurs s'ajoutent après l'inscription, depuis « Ma progression ». */
+      if (jalon) jalon.hidden = true;
+      if (bouton) bouton.textContent = 'Créer mon compte';
       if (label) label.textContent = { parent: 'Lycée de votre enfant',
         enseignant: 'Établissement où vous enseignez' }[r] ||
         ((($('#filiere') || {}).value || '') === ETUDIANT ? 'Votre université ou école actuelle' : 'Votre lycée');
@@ -299,7 +300,7 @@
       /* L'élève passe par l'étape de ses professeurs avant l'envoi. */
       /* Un étudiant ne suit pas de cours : pas de professeurs à désigner. */
       const etudiant = (($('#filiere') || {}).value || '') === ETUDIANT;
-      if (etape === 2 && role() === 'eleve' && !etudiant) return afficher(3);
+      void etudiant;
       const souci3 = etape === 3 ? etape3Valide() : null;
       if (souci3) return montrer(souci3);
       envoyer(formInscription, '/auth/inscription', donnees => {

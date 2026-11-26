@@ -610,8 +610,30 @@
     rendre();
   };
 
-  /* Le bandeau du projet, en tête de l'accueil. */
+  /* Les annonces de l'administration, qui défilent en tête de l'accueil. */
+  let ANNONCES = [];
+  API.get('/annonces').then(r => { ANNONCES = r.annonces || []; if (ANNONCES.length) rendre(); }).catch(() => {});
+  setInterval(() => {
+    const zone = document.querySelector('.annonces'); if (!zone || zone.matches(':hover')) return;
+    const n = zone.querySelectorAll('.annonce').length; if (n < 2) return;
+    const i = (Number(zone.dataset.i || 0) + 1) % n; zone.dataset.i = i;
+    zone.querySelector('.annonces-piste').style.transform = `translateX(-${i * 100}%)`;
+    zone.querySelectorAll('.annonces-points i').forEach((p, j) => p.classList.toggle('on', j === i));
+  }, 5000);
   const sectionProjet = () => {
+    if (!ANNONCES.length) return '';
+    return `<section class="annonces" aria-label="Informations" data-i="0">
+      <div class="annonces-piste">${ANNONCES.map(a => `
+        <article class="annonce">
+          <span class="annonce-ico" aria-hidden="true">📣</span>
+          <div class="annonce-txt">${a.titre ? `<b>${txt(a.titre)}</b>` : ''}<p>${txt(a.texte)}</p></div>
+          ${a.lien ? `<a class="pilule blanc" href="${txt(a.lien)}"${/^https?:/.test(a.lien) ? ' target="_blank" rel="noopener"' : ''}>En savoir plus</a>` : ''}
+        </article>`).join('')}</div>
+      ${ANNONCES.length > 1 ? `<div class="annonces-points">${ANNONCES.map((_, j) => `<i class="${j ? '' : 'on'}"></i>`).join('')}</div>` : ''}
+    </section>`;
+  };
+  /* L'ancien bandeau du projet métier : les métiers sont à refaire pour le nouveau programme. */
+  const sectionProjetMetier = () => {
     const m = S.metier;
     if (!m) return `
       <section class="projet vide">
