@@ -25,7 +25,7 @@ window.PIED = (() => {
   <div class="dedans">
     <div class="haut">
       <div class="marque">
-        <a href="/accueil" class="brand"><img class="logo-ce" src="/img/logo-ce.png?v=1" alt="" width="40" height="40"><b>CASHEVENT</b><em>School</em></a>
+        <a href="/accueil" class="brand"><b>CASHEVENT</b><em>School</em></a>
         <p>De la 6e à la Terminale, chapitre par chapitre : cours à lire ou en vidéo,
         QCM corrigés et expliqués, travaux pratiques avec corrigé, et un suivi que les parents
         comprennent en dix secondes.</p>
